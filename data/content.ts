@@ -58,7 +58,7 @@ export const portfolioContent = {
     name: "Afraj Khan",
     role: "Product Analyst | Building toward Product Management",
     introduction:
-      "I work on consumer funnels: finding where users drop out, tracing it to a cause, and turning the fix into a product change.",
+      "I work on consumer fintech products across payments, lending and collections: finding where users drop off, testing what fixes it, and turning findings into product changes.",
     resumeLabel: "Resume",
     resumeHref: "https://drive.google.com/file/d/1Tfrfl1b_7q2EHObkzPLN4HFIXxvKk-ho/view?usp=drive_link",
     projectsLabel: "Explore projects",
@@ -73,9 +73,9 @@ export const portfolioContent = {
     title: "About",
     eyebrow: "Curious about people, systems and what happens next",
     paragraphs: [
-      "I'm a Product Analyst working at the intersection of data, product and operations in fintech. At Olyv (UpMove Capital), I work on repayment and collections: analysing pre-due-date MCM policy, diagnosing cure declines and MCM failures, tracking conversion metrics (such as eMandate), and fixing data-quality gaps. I work in SQL, ClickHouse and Tableau, and I report weekly Collections OKRs to product and business teams.",
-      "Previously I interned at the Bureau of Indian Standards, analysing compliance and certification data. I was a finalist in the ZS Campus Beats Case Challenge.",
-      "I'm looking to move into Product Management in fintech and consumer tech. Outside work, I build product prototypes to take ideas from concept to a live product.",
+      "I'm a Product Analyst at Olyv Financials, a consumer-lending app in Bengaluru, in the Product & Design team. I work across the borrower journey, from repayment setup and payments to lending growth and collections.",
+      "My work covers funnel and root-cause analysis, experiment design, policy and impact analysis, PRDs and engineering specs, and post-launch monitoring. I work closely with operations, product, engineering, risk and business teams, as well as external vendors and payment partners, and I contribute to product roadmaps with senior product leadership.",
+      "I'm now moving into Product Management in fintech and consumer tech.",
     ],
     emailLabel: "Drop a mail",
     achievementsTitle: "Beyond the day job",
@@ -110,16 +110,17 @@ export const portfolioContent = {
     roles: [
       {
         title: "Product Analyst, Product & Design",
-        company: "Olyv India (UpMove Capital)",
+        company: "Olyv Financials",
         location: "Bengaluru",
         dates: "May 2025 to present",
         bullets: [
-          "Own analytics for the eMandate step (UPI Autopay, debit card, net banking) that approved borrowers complete before loan disbursal.",
-          "Attribute onboarding and payment failures to their real cause, whether internal, payment gateway, partner SLA or user, and route them to the right owner.",
-          "Turn root-cause analyses into product and operations changes, such as diagnosing pre-due-date IVR timeouts while the team moved calling to a voice bot.",
-          "Build event funnels and SLA views for the field-agent mobile app across app versions.",
-          "Run data-quality checks so teams act on accurate metrics.",
-          "Own weekly Collections OKR reporting and support the business team on due diligence.",
+          "Contributed to improving the eMandate registration journey (UPI Autopay, debit card, net banking) through bank and authentication-path experiments.",
+          "Worked on a dynamic payment-gateway routing system that sends traffic based on recent gateway performance.",
+          "Worked on a loan top-up product for existing borrowers: eligibility rules, customer journey, A/B test and rollout.",
+          "Contributed to a bot allocation optimizer, a collections-agency benchmarking framework and a behaviour-based customer scoring model for collections decisions.",
+          "Built the risk tiers and impact analysis for a pre-due-date customer messaging policy.",
+          "Trace drops in key metrics to their root cause and work with engineering on fixes.",
+          "Write PRDs and engineering specs; own weekly Collections OKR reporting; contribute to monthly and quarterly roadmaps.",
         ],
       },
       {
@@ -128,16 +129,7 @@ export const portfolioContent = {
         location: "Raipur",
         dates: "Summer 2024 · 2-month paid internship",
         bullets: [
-          "Analysed compliance and certification data to flag quality anomalies across regional manufacturing units, and turned field surveillance data into structured reports.",
-        ],
-      },
-      {
-        title: "Summer Intern",
-        company: "Steel Authority of India Limited (SAIL)",
-        location: "Bhilai",
-        dates: "May to June 2023",
-        bullets: [
-          "Worked across plant sites at the Bhilai Power Plant, including the research laboratory, rail mills and coke ovens.",
+          "Analysed compliance and certification data to flag quality anomalies across regional manufacturing units, and turned field surveillance data into reports.",
         ],
       },
     ],
@@ -173,23 +165,47 @@ export const portfolioContent = {
       {
         name: "Product",
         skills: [
-          "Funnel & Conversion Analysis",
-          "Event Instrumentation",
+          "PRDs",
+          "Customer Journey Design",
+          "Funnel Optimization",
           "A/B Testing",
-          "SLA Tracking",
+          "Experimentation",
           "Root-Cause Analysis",
+          "Impact Analysis",
           "KPI Definition",
           "Metric Trees",
-          "OKR Tracking",
+          "Roadmapping",
+          "Feature Launches",
         ],
       },
       {
-        name: "Data",
-        skills: ["SQL", "ClickHouse", "BigQuery", "MySQL", "Python (Basic)"],
+        name: "Data & Tools",
+        skills: [
+          "SQL",
+          "BigQuery",
+          "ClickHouse",
+          "MySQL",
+          "Python (Basic)",
+          "Tableau",
+          "Power BI",
+          "Grafana",
+          "Excel",
+          "JIRA",
+          "Confluence",
+          "Git",
+        ],
       },
       {
-        name: "Tools",
-        skills: ["Tableau", "Power BI", "Grafana", "Excel", "JIRA", "Git"],
+        name: "Domain",
+        skills: [
+          "Consumer Lending",
+          "Payments",
+          "eMandate",
+          "Payment Gateways",
+          "Collections",
+          "Customer Decisioning",
+          "AI Tools (Claude, Gemini, AI coding tools)",
+        ],
       },
     ],
   },
@@ -200,12 +216,12 @@ export const portfolioContent = {
     items: [
       {
         title: "NipunGo",
-        category: "Home-Services Marketplace · Product Prototype",
+        category: "Home-Services Marketplace · Live Prototype",
         image: "/images/nipungo-placeholder.png",
         imageAlt: "Illustrated placeholder artwork for a home-services marketplace booking experience.",
         description:
-          "A two-sided marketplace connecting customers with local service workers. I owned the concept, feature scope, user flows and integrations, and built it with AI coding tools. The prototype includes customer sign-up and login, date-and-time booking, Razorpay checkout, reviews, worker onboarding with request acceptance or rejection, email notifications, an admin panel for worker verification, and a Gemini-powered chat assistant.",
-        tags: ["Product Prototype", "Marketplace", "AI-assisted build"],
+          "A two-sided marketplace I took from idea to a live product, built with AI coding tools. I owned the concept, scope and user flows: customer booking with Razorpay checkout, worker onboarding with accept/reject, an admin panel with worker verification, and a Gemini-powered chat assistant.",
+        tags: ["0-to-1 Product", "Marketplace", "AI-assisted build"],
         links: [
           {
             label: "Live",
@@ -220,6 +236,16 @@ export const portfolioContent = {
             external: true,
           },
         ],
+      },
+      {
+        title: "Job Application Automation",
+        category: "Job-Search Workflow · AI-assisted",
+        image: "/images/job-automation-placeholder.png",
+        imageAlt: "Illustrated placeholder artwork for an automated job-application workflow, from job description to tailored email.",
+        description:
+          "An end-to-end job-search system I designed and built: a Gemini canvas reads a job description, rates fit and drafts personalised opening lines; a Google Sheet tracks jobs and contacts; and Apps Script sends tailored emails with the right resume, checks email validity, detects replies and bounces, and sends follow-ups on its own.",
+        tags: ["Automation", "Google Apps Script", "Gemini", "Workflow design"],
+        links: [],
       },
       {
         title: "Customer Order & Revenue Analytics",

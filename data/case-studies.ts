@@ -1,6 +1,5 @@
 // Case studies follow the Impact-First STAR layout for analytics.
-// Figures below come from an audit of Afraj's own Jira tickets. Anything the audit
-// could not verify has been left out.
+// The site shows no metrics, percentages or numeric results: overview of the work only.
 
 export type Metric = {
   label: string
@@ -31,7 +30,7 @@ export const caseStudies: CaseStudy[] = [
     id: "emandate",
     title: "eMandate conversion: fixing a mis-reported metric",
     tag: "Metric definition · Reporting accuracy",
-    headline: { label: "Reported new-user conversion after the logic correction", value: null, text: "+10–15 pp" },
+    headline: { label: "Corrected how eMandate conversion is calculated and reported", value: null, text: "Measurement fix" },
     context:
       "Approved borrowers register an **eMandate** (UPI Autopay, debit card or net banking) before disbursal. Weekly OKR reporting showed conversion well below what operations saw on the ground.",
     hypothesis:
@@ -45,41 +44,41 @@ export const caseStudies: CaseStudy[] = [
     stats: {
       test: "Measurement correction, not an experiment",
       alpha: "No significance test applies",
-      power: "n/a",
-      result: "Reported conversion rose from the mid-70s to about 90% (new) and about 95% (repeat)",
+      power: "Not applicable",
+      result: "Reported conversion moved closer to what operations observed for both new and repeat users",
     },
     impact:
-      "Reported rates rose by roughly **10–15 pp** (new users) and **20–25 pp** (repeat) after the calculation was corrected. These are **reporting** changes, so leadership now sees true conversion and can target real drop-off.",
+      "After the calculation was corrected, reporting reflected **true conversion**. These are **reporting** changes, so leadership now sees real performance and can target genuine drop-off.",
   },
   {
     id: "mcm-v3",
-    title: "Risk-tiered pre-due-date messaging policy (MCM v3)",
+    title: "Risk-tiered pre-due-date messaging policy",
     tag: "Collections · Policy analysis",
-    headline: { label: "Scheduled messages per borrower, by risk tier", value: null, text: "−15% to −65%" },
+    headline: { label: "Fewer scheduled messages for lower-risk borrowers", value: null, text: "Risk tiers" },
     context:
-      "Every borrower got the same pre-due-date message schedule. Product moved to a **risk-tiered policy** that sends fewer messages to lower-risk borrowers. I ran the pre-live analysis and the post-live impact readouts.",
+      "Every borrower got the same pre-due-date message schedule. Product moved to a **risk-tiered policy** that sends fewer messages to lower-risk borrowers. I built the risk tiers, ran the pre-live analysis and prepared the post-live impact readouts.",
     hypothesis:
       "**H1:** lower-risk borrowers cure just as well with fewer messages, which cuts communication cost with no loss in repayment.",
     stack: ["**SQL**", "**ClickHouse**", "**Tableau**", "Cohort analysis"],
     metrics: {
-      primary: "**Final cure rate** (≤ 0 DPD), month over month, by risk tier",
+      primary: "**Final cure rate**, month over month, by risk tier",
       secondary: ["Scheduled messages per borrower by tier"],
       guardrail: ["Cure rate for medium- and high-risk tiers"],
     },
     stats: {
       test: "Before/after comparison by risk tier (not randomised)",
       alpha: "No significance test run",
-      power: "n/a",
+      power: "Not applicable",
       result: "Confounders: rollout template issues, a legacy SMS campaign, IVR timeouts",
     },
     impact:
-      "Scheduled messages fell by roughly **15–65%** depending on tier. Low-risk cure moved by **under 1 pp**. I flagged a **1–3 pp** cure decline in the medium-risk tier and **recommended adding messages from DPD −3 to −1**.",
+      "Message volume came down for lower-risk tiers while their cure held steady. I flagged a **softer cure trend in the medium-risk tier** and **recommended adding messages in the days just before the due date**.",
   },
   {
     id: "ivr-timeouts",
     title: "Pre-due-date cure decline and IVR timeouts",
     tag: "Collections · Root-cause analysis",
-    headline: { label: "Pre-due-date IVR calls ending in timeout", value: null, text: "40–50%" },
+    headline: { label: "Traced a cure decline to coverage gaps and IVR call timeouts", value: null, text: "Root cause" },
     context:
       "Pre-due-date cure fell in early September against August, after changes to messaging coverage and a rise in IVR call failures.",
     hypothesis:
@@ -87,23 +86,23 @@ export const caseStudies: CaseStudy[] = [
     stack: ["**SQL**", "**ClickHouse**", "**Tableau**", "Call-log analysis"],
     metrics: {
       primary: "**Pre-due-date cure rate**",
-      secondary: ["Final cure rate (≤ 0 DPD)", "IVR timeout share of call logs"],
+      secondary: ["Final cure rate", "IVR timeout share of call logs"],
       guardrail: ["Coverage of messaging by borrower tier"],
     },
     stats: {
       test: "Period comparison, early September vs August (not randomised)",
       alpha: "No significance test run",
-      power: "n/a",
-      result: "Pre-due-date cure fell by 1–2 pp; final cure fell by under 1 pp",
+      power: "Not applicable",
+      result: "Pre-due-date cure dipped while final cure stayed broadly stable",
     },
     impact:
-      "Traced a **1–2 pp** pre-due-date cure drop to coverage gaps and **40–50% IVR timeouts**, and gave operations a concrete failure to fix while the team moved pre-due-date calling to a **voice bot**.",
+      "Traced the pre-due-date cure dip to **coverage gaps** and a **high share of IVR timeouts**, and gave operations a concrete failure to fix while the team moved pre-due-date calling to a **voice bot**.",
   },
   {
     id: "bot-data-quality",
     title: "Bot coverage and duplicate call-log fixes",
     tag: "Data quality · Instrumentation",
-    headline: { label: "Active cases pushed to the bot after the ingestion fix (up from roughly 70%)", value: 100, suffix: "%" },
+    headline: { label: "Closed gaps in bot coverage and call-log reporting", value: null, text: "Data quality" },
     context:
       "Bot-calling metrics looked wrong. Coverage was under-reported and call volumes were inflated, so teams were making decisions on bad numbers.",
     hypothesis:
@@ -116,36 +115,38 @@ export const caseStudies: CaseStudy[] = [
     },
     stats: {
       test: "Reconciliation against source and vendor records",
-      alpha: "n/a (data-quality audit)",
-      power: "n/a",
-      result: "One user showed about 4x more calls in our database than in the vendor's records; over 90% of users had duplicates on one day",
+      alpha: "Not applicable (data-quality audit)",
+      power: "Not applicable",
+      result: "Found users with far more calls in our database than in the vendor's records, and widespread duplicate logs",
     },
     impact:
-      "Fixed the ingestion gap and raised the API cap by nearly **3x**, taking pushes from roughly **70% to 100%** of active cases. Duplicate logs were reported to engineering and corrected so **call-churn metrics** stop overstating volume.",
+      "Flagged the ingestion gap and the API cap, and worked with engineering on fixes so **all active cases** reach the bot. Duplicate logs were reported and corrected so **call-churn metrics** stop overstating volume.",
   },
 ]
 
 export const sqlSnippet = {
-  title: "emandate_funnel.sql",
-  query: `WITH steps AS (
-  SELECT user_id, event_name, event_time,
-         row_number() OVER (PARTITION BY user_id, event_name
-                            ORDER BY event_time) AS rn
-  FROM events
-  WHERE event_name IN ('mandate_started','mandate_submitted','mandate_success')
+  title: "failure_root_cause.sql",
+  query: `WITH failures AS (
+  SELECT user_id, step, error_code, gateway,
+         row_number() OVER (PARTITION BY user_id, step
+                            ORDER BY event_time DESC) AS rn
+  FROM payment_events
+  WHERE status = 'failed'
 )
-SELECT event_name,
-       uniqExact(user_id) AS users,
-       round(100 * users / first_value(users) OVER (ORDER BY event_time), 1) AS pct
-FROM steps WHERE rn = 1
-GROUP BY event_name ORDER BY min(event_time);`,
+SELECT step,
+       multiIf(error_code LIKE 'PG_%', 'payment gateway',
+               error_code LIKE 'BANK_%', 'bank / partner',
+               error_code LIKE 'USER_%', 'user', 'internal') AS cause,
+       any(gateway) AS sample_gateway
+FROM failures WHERE rn = 1
+GROUP BY step, cause ORDER BY step;`,
   // Synthetic output so the demo renders; labelled as such in the UI.
   rows: [
-    ["mandate_started", "10,000", "100.0"],
-    ["mandate_submitted", "7,400", "74.0"],
-    ["mandate_success", "6,100", "61.0"],
+    ["mandate_auth", "bank / partner", "gateway_a"],
+    ["mandate_submit", "user", "gateway_b"],
+    ["repayment", "payment gateway", "gateway_a"],
   ],
-  columns: ["event_name", "users", "pct"],
+  columns: ["step", "cause", "sample_gateway"],
 }
 
 export const pipelineNodes = [
